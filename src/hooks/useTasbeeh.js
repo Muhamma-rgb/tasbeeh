@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 
 const STORAGE_KEY = 'tasbeeh_state'
-const DEFAULT_DHIKR = ['SubhanAllah', 'Alhamdulillah', 'Allahu Akbar']
+const DEFAULT_DHIKR = [' حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ', ' صَلَّى ٱللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ ']
 
 function getToday() {
   return new Date().toISOString().split('T')[0]
