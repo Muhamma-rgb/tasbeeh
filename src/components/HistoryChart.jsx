@@ -1,6 +1,24 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { useState, useEffect } from 'react'
 
 function HistoryChart({ history, dhikr }) {
+  const [barColor, setBarColor] = useState('#0f766e')
+
+  useEffect(() => {
+    const updateColors = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+      setBarColor(isDark ? '#14b8a6' : '#0f766e')
+    }
+
+    updateColors()
+
+    // Listen for theme changes
+    const observer = new MutationObserver(updateColors)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+    return () => observer.disconnect()
+  }, [])
+
   // Prepare last 7 days
   const today = new Date()
   const dates = Array.from({ length: 7 }).map((_, i) => {
@@ -22,7 +40,7 @@ function HistoryChart({ history, dhikr }) {
           <XAxis dataKey="date" />
           <YAxis allowDecimals={false} />
           <Tooltip />
-          <Bar dataKey="count" fill="#0f766e" />
+          <Bar dataKey="count" fill={barColor} />
         </BarChart>
       </ResponsiveContainer>
     </div>

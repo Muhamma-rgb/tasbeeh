@@ -1,24 +1,38 @@
+import { useState, useEffect } from 'react'
+
 const STORAGE_KEY = 'tasbeeh_state'
+const DEFAULT_DHIKR = ['SubhanAllah', 'Alhamdulillah', 'Allahu Akbar']
 
 function getToday() {
-  const today = new Date()
-  return today.toISOString().split('T')[0] // YYYY-MM-DD
+  return new Date().toISOString().split('T')[0]
 }
 
 export function useTasbeeh() {
   const [dhikrList, setDhikrList] = useState(DEFAULT_DHIKR)
   const [activeDhikr, setActiveDhikr] = useState(DEFAULT_DHIKR[0])
-  const [history, setHistory] = useState({}) // { "2026-01-22": { SubhanAllah: 5, ... } }
+  const [history, setHistory] = useState({}) // daily counts
+  const [targets, setTargets] = useState({}) // per dhikr target
 
+  // Load stored state
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored) setHistory(JSON.parse(stored))
+    if (stored) {
+      const parsed = JSON.parse(stored)
+      setHistory(parsed.history || {})
+      setTargets(parsed.targets || {})
+      setActiveDhikr(parsed.activeDhikr || DEFAULT_DHIKR[0])
+    }
   }, [])
 
+  // Persist state
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(history))
-  }, [history])
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ history, targets, activeDhikr })
+    )
+  }, [history, targets, activeDhikr])
 
+  // Increment
   const increment = () => {
     const today = getToday()
     setHistory(prev => {
@@ -30,6 +44,7 @@ export function useTasbeeh() {
     if (navigator.vibrate) navigator.vibrate(50)
   }
 
+  // Reset current dhikr today
   const reset = () => {
     const today = getToday()
     setHistory(prev => {
@@ -45,6 +60,12 @@ export function useTasbeeh() {
     return history[today]?.[activeDhikr] || 0
   }
 
+  const getTarget = () => targets[activeDhikr] || null
+
+  const setTarget = (value) => {
+    setTargets(prev => ({ ...prev, [activeDhikr]: value }))
+  }
+
   return {
     dhikrList,
     activeDhikr,
@@ -52,6 +73,8 @@ export function useTasbeeh() {
     increment,
     reset,
     getCount,
+    getTarget,
+    setTarget,
     history,
   }
 }
