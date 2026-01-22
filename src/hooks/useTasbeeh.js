@@ -2,41 +2,63 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'tasbeeh_state'
 
-export function useTasbeeh() {
-  const [count, setCount] = useState(0)
-  const [target, setTarget] = useState(null)
+const DEFAULT_DHIKR = ['SubhanAllah', 'Alhamdulillah', 'Allahu Akbar']
 
-  // Load from localStorage on first render
+export function useTasbeeh() {
+  const [dhikrList, setDhikrList] = useState(DEFAULT_DHIKR)
+  const [activeDhikr, setActiveDhikr] = useState(DEFAULT_DHIKR[0])
+  const [counts, setCounts] = useState({})
+  const [targets, setTargets] = useState({})
+
+  // Load from localStorage
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored) {
       const parsed = JSON.parse(stored)
-      setCount(parsed.count || 0)
-      setTarget(parsed.target || null)
+      setCounts(parsed.counts || {})
+      setTargets(parsed.targets || {})
+      setActiveDhikr(parsed.activeDhikr || DEFAULT_DHIKR[0])
     }
   }, [])
 
-  // Persist to localStorage on change
+  // Persist
   useEffect(() => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ count, target })
+      JSON.stringify({ counts, targets, activeDhikr })
     )
-  }, [count, target])
+  }, [counts, targets, activeDhikr])
 
   const increment = () => {
-    setCount(prev => prev + 1)
+    setCounts(prev => {
+      const updated = { ...prev }
+      updated[activeDhikr] = (updated[activeDhikr] || 0) + 1
+      return updated
+    })
+
+    // Mobile vibration feedback
+    if (navigator.vibrate) navigator.vibrate(50)
   }
 
   const reset = () => {
-    setCount(0)
+    setCounts(prev => ({ ...prev, [activeDhikr]: 0 }))
   }
 
+  const setTarget = (value) => {
+    setTargets(prev => ({ ...prev, [activeDhikr]: value }))
+  }
+
+  const getCount = () => counts[activeDhikr] || 0
+  const getTarget = () => targets[activeDhikr] || null
+
   return {
-    count,
-    target,
-    setTarget,
+    dhikrList,
+    activeDhikr,
+    setActiveDhikr,
     increment,
     reset,
+    setTarget,
+    getCount,
+    getTarget,
   }
 }

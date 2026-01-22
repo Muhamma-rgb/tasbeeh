@@ -95,3 +95,25 @@ h1 {
   background-color: #0f766e;
   transition: width 0.3s ease;
 }
+
+.dhikr-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.dhikr-selector button {
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.dhikr-selector button.active {
+  background-color: #0f766e;
+  color: white;
+}
