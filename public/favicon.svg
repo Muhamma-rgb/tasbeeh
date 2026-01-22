@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background -->
+  <circle cx="50" cy="50" r="48" fill="#0f766e" stroke="#14b8a6" stroke-width="2"/>
+  
+  <!-- Prayer beads (circles) -->
+  <circle cx="50" cy="25" r="6" fill="#14b8a6"/>
+  <circle cx="65" cy="35" r="6" fill="#14b8a6"/>
+  <circle cx="70" cy="50" r="6" fill="#14b8a6"/>
+  <circle cx="65" cy="65" r="6" fill="#14b8a6"/>
+  <circle cx="50" cy="75" r="6" fill="#14b8a6"/>
+  <circle cx="35" cy="65" r="6" fill="#14b8a6"/>
+  <circle cx="30" cy="50" r="6" fill="#14b8a6"/>
+  <circle cx="35" cy="35" r="6" fill="#14b8a6"/>
+  
+  <!-- Center circle (larger) -->
+  <circle cx="50" cy="50" r="8" fill="#f9fafb"/>
+  <text x="50" y="56" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f766e">۳</text>
+</svg>
