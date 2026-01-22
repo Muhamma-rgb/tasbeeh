@@ -4,6 +4,7 @@ import TargetInput from '../components/TargetInput'
 import ProgressBar from '../components/ProgressBar'
 import DhikrSelector from '../components/DhikrSelector'
 import { useTasbeeh } from '../hooks/useTasbeeh'
+import HistoryChart from '../components/HistoryChart'
 
 function Home() {
   const {
@@ -34,6 +35,8 @@ function Home() {
       <CounterDisplay count={count} />
 
       <ProgressBar count={count} target={target} />
+      <HistoryChart history={history} dhikr={activeDhikr} />
+
 
       <CounterButtons
         onIncrement={increment}
